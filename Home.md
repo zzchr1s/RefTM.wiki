@@ -39,7 +39,7 @@ result <- RefTM(sc_data, ref_data)
 result_LDA <- RefTM.LDA(t(sc_data), k = 10, k0 = 0, bulk_beta =0)
 RetTM_tsne(result_LDA@gamma, cell_label)
 ```
-![](https://github.com/zzchr1s/RefTM/tree/main/docs/figs/A_LDA)
+![LDA](![](https://github.com/zzchr1s/RefTM/tree/main/docs/figs/A_LDA))
 #### Visualization of shared latent topics between reference data and scCAS data
 
 ```{r,eval=TRUE, results='hide', message=FALSE}
