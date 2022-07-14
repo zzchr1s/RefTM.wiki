@@ -108,4 +108,5 @@ RetTM_tsne(theta, cell_label)
 
 ```{r,eval=TRUE, results='hide', message=FALSE}
 Seurat_louvain <- RA3::RA3_clustering(t(theta), length(unique(cell_label)))
+ARI = aricode::ARI(Seurat_louvain, as.factor(cell_label))
 ```
