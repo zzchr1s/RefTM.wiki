@@ -101,7 +101,7 @@ RetTM_tsne(theta, cell_label)
 
 ```{r,eval=TRUE, results='hide', message=FALSE}
 theta = RefTM_postprocess(result, k1 = 5)
-RetTM_tsne(theta, cell_label)
+RetTM_tsne(theta, cell_label, donor_label)
 ```
 [[https://github.com/zzchr1s/RefTM/blob/main/docs/figs/B_correctBF.png | width=800px]]
 
