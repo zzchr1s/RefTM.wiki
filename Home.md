@@ -33,6 +33,14 @@ result <- RefTM(sc_data, ref_data)
 
 ### Visualization
 
+#### Visualization of latent topics obtained by LDA (no reference)
+
+```{r,eval=TRUE, results='hide', message=FALSE}
+
+result_LDA <- RefTM.LDA(t(sc_data), k = 10, k0 = 0, bulk_beta = NULL)
+RetTM_tsne(result_LDA@gamma, cell_label)
+```
+
 #### Visualization of shared latent topics between reference data and scCAS data
 
 ```{r,eval=TRUE, results='hide', message=FALSE}
@@ -101,10 +109,4 @@ RetTM_tsne(theta, cell_label)
 
 ```{r,eval=TRUE, results='hide', message=FALSE}
 Seurat_louvain <- RA3::RA3_clustering(t(theta), length(unique(cell_label)))
-```
-
-###Motif enrichment analysis
-
-```{r,eval=TRUE, results='hide', message=FALSE}
-
 ```
