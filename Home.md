@@ -57,8 +57,9 @@ RetTM_tsne(theta[, -c(1:k1)], cell_label)
 
 ```{r,eval=TRUE, results='hide', message=FALSE}
 RetTM_tsne(theta, cell_label)
-```### 
+```
 [[https://github.com/zzchr1s/RefTM/blob/main/docs/figs/A_RefTM.png | width=800px]]
+
 ## B. RefTM-STM workflow on scATAC data guided by bulk data, with cell-specific covariates included.
 
 First, load package RefTM:
