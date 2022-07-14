@@ -39,26 +39,26 @@ result <- RefTM(sc_data, ref_data)
 result_LDA <- RefTM.LDA(t(sc_data), k = 10, k0 = 0, bulk_beta =0)
 RetTM_tsne(result_LDA@gamma, cell_label)
 ```
-![LDA](![](https://github.com/zzchr1s/RefTM/blob/main/docs/figs/A_LDA.png))
+[[https://github.com/zzchr1s/RefTM/blob/main/docs/figs/A_LDA.png| width=800px]] 
 #### Visualization of shared latent topics between reference data and scCAS data
 
 ```{r,eval=TRUE, results='hide', message=FALSE}
 theta = RefTM_postprocess(result, k1 = 5)
 RetTM_tsne(theta[, 1:k1], cell_label)
 ```
-
+[[https://github.com/zzchr1s/RefTM/blob/main/docs/figs/A_SharedTopics.png | width=800px]]
 #### Visualization of unique latent topics in scCAS data
 
 ```{r,eval=TRUE, results='hide', message=FALSE}
 RetTM_tsne(theta[, -c(1:k1)], cell_label)
 ```
-
+[[https://github.com/zzchr1s/RefTM/blob/main/docs/figs/A_UniqueTopics.png | width=800px]]
 #### Visualization of RefTM
 
 ```{r,eval=TRUE, results='hide', message=FALSE}
 RetTM_tsne(theta, cell_label)
-```
-
+```### 
+[[https://github.com/zzchr1s/RefTM/blob/main/docs/figs/A_RefTM.png | width=800px]]
 ## B. RefTM-STM workflow on scATAC data guided by bulk data, with cell-specific covariates included.
 
 First, load package RefTM:
@@ -96,17 +96,17 @@ result <- RefTM(sc_data, ref_data, workflow = "STM", covariate = as.factor(donor
 theta = RefTM_postprocess(result, k1 = 5, erase.BF = FALSE)
 RetTM_tsne(theta, cell_label)
 ```
-
+[[https://github.com/zzchr1s/RefTM/blob/main/docs/figs/B_nocorrectBF.png | width=800px]]
 #### Visualization of RefTM with batch effect correction
 
 ```{r,eval=TRUE, results='hide', message=FALSE}
 theta = RefTM_postprocess(result, k1 = 5)
 RetTM_tsne(theta, cell_label)
 ```
+[[https://github.com/zzchr1s/RefTM/blob/main/docs/figs/B_correctBF.png | width=800px]]
 
 ### Cell clustering
 
 ```{r,eval=TRUE, results='hide', message=FALSE}
 Seurat_louvain <- RA3::RA3_clustering(t(theta), length(unique(cell_label)))
-ARI = aricode::ARI(Seurat_louvain, as.factor(cell_label))
 ```
