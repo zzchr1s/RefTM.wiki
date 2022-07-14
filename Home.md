@@ -97,3 +97,14 @@ theta = RefTM_postprocess(result, k1 = 5)
 RetTM_tsne(theta, cell_label)
 ```
 
+###Cell clustering
+
+```{r,eval=TRUE, results='hide', message=FALSE}
+Seurat_louvain <- RA3::RA3_clustering(t(theta), length(unique(cell_label)))
+```
+
+###Motif enrichment analysis
+
+```{r,eval=TRUE, results='hide', message=FALSE}
+
+```
