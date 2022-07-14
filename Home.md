@@ -97,14 +97,14 @@ result <- RefTM(sc_data, ref_data, workflow = "STM", covariate = as.factor(donor
 theta = RefTM_postprocess(result, k1 = 5, erase.BF = FALSE)
 RetTM_tsne(theta, cell_label)
 ```
-[[https://github.com/zzchr1s/RefTM/blob/main/docs/figs/B_nocorrectBF.png | width=800px]]
+[[https://github.com/zzchr1s/RefTM/blob/main/docs/figs/B_nocorrectBatchEffect.png | width=800px]]
 #### Visualization of RefTM with batch effect correction
 
 ```{r,eval=TRUE, results='hide', message=FALSE}
 theta = RefTM_postprocess(result, k1 = 5)
 RetTM_tsne(theta, cell_label, donor_label)
 ```
-[[https://github.com/zzchr1s/RefTM/blob/main/docs/figs/B_correctBF.png | width=800px]]
+[[https://github.com/zzchr1s/RefTM/blob/main/docs/figs/B_correctBatchEffect.png | width=800px]]
 
 ### Cell clustering
 
