@@ -37,7 +37,7 @@ result <- RefTM(sc_data, ref_data)
 
 ```{r,eval=TRUE, results='hide', message=FALSE}
 
-result_LDA <- RefTM.LDA(t(sc_data), k = 10, k0 = 0, bulk_beta = NULL)
+result_LDA <- RefTM.LDA(t(sc_data), k = 10, k0 = 0, bulk_beta =0)
 RetTM_tsne(result_LDA@gamma, cell_label)
 ```
 
